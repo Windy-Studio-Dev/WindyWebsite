@@ -1,6 +1,7 @@
 /* ============================================================
    WindyStudio 项目数据 —— 来自 GitHub 真实仓库信息
    使用方式：页面引入本文件后调用 window.WindyProjects.render()
+   图标使用 Font Awesome 6（本地自托管）
    ============================================================ */
 
 window.WindyProjects = (function () {
@@ -72,21 +73,10 @@ window.WindyProjects = (function () {
       topics: ["bepinex", "il2cpp", "unity", "minecraft", "csharp", "game-modding"],
       homepage: "https://github.com/Windy-Xiaofei/ShittimCraft",
       updated: "2026-11-09"
-    },
-    {
-      name: "GSPlayer",
-      full: "WindyStudio/GSPlayer",
-      desc: "Swift 音乐播放器。",
-      lang: "Swift",
-      license: "MIT",
-      stars: 0,
-      topics: [],
-      homepage: "https://github.com/Windy-Xiaofei/GSPlayer",
-      updated: "2024-12-12"
     }
   ];
 
-  /* 语言 → 配色 */
+  /* 语言 → 配色（GitHub 语言色） */
   var langColors = {
     Rust: "#dea584",
     AOSP: "#6cc644",
@@ -100,14 +90,15 @@ window.WindyProjects = (function () {
     HTML: "#e34c26"
   };
 
+  /* 项目 → Font Awesome 图标 */
   var icons = {
-    EasyDroid: "📱",
-    WindyAOSP: "🤖",
-    "GIONEE-Phoenix": "🔥",
-    "GIONEE-GN3002-Mainline": "🔩",
-    "readboy-g35s-lk2nd": "⚙️",
-    ShittimCraft: "🎮",
-    GSPlayer: "🎵"
+    EasyDroid: "fa-solid fa-robot",
+    WindyAOSP: "fa-brands fa-android",
+    "GIONEE-Phoenix": "fa-solid fa-fire",
+    "GIONEE-GN3002-Mainline": "fa-solid fa-microchip",
+    "readboy-g35s-lk2nd": "fa-solid fa-gears",
+    ShittimCraft: "fa-solid fa-gamepad",
+    default: "fa-solid fa-box"
   };
 
   function esc(s) {
@@ -122,24 +113,25 @@ window.WindyProjects = (function () {
     var html = "";
     repos.forEach(function (r) {
       var color = langColors[r.lang] || "#8b949e";
+      var icon = icons[r.name] || icons.default;
       var topics = (r.topics || []).slice(0, 3).map(function (t) {
-        return '<span class="chip topic">' + esc(t) + "</span>";
+        return '<span class="ws-chip">' + esc(t) + "</span>";
       }).join("");
       html +=
-        '<a class="card" href="' + esc(r.homepage) + '" target="_blank" rel="noopener noreferrer">' +
+        '<a class="ws-card reveal" href="' + esc(r.homepage) + '" target="_blank" rel="noopener noreferrer">' +
         '<div class="card-top">' +
-        '<h3 class="card-title"><span class="repo-icon">' + (icons[r.name] || "📦") + "</span>" + esc(r.name) + "</h3>" +
-        '<span class="stars">★ ' + r.stars + "</span>" +
+        '<h3><i class="' + icon + '"></i>' + esc(r.name) + "</h3>" +
+        '<span class="stars"><i class="fa-solid fa-star"></i>' + r.stars + "</span>" +
         "</div>" +
         '<p class="card-desc">' + esc(r.desc) + "</p>" +
         '<div class="card-metas">' +
-        '<span class="chip lang" style="--dot:' + color + '">' + esc(r.lang || "—") + "</span>" +
-        '<span class="chip">' + esc(r.license) + "</span>" +
+        '<span class="ws-chip lang"><span class="dot" style="background:' + color + '"></span>' + esc(r.lang || "—") + "</span>" +
+        '<span class="ws-chip">' + esc(r.license) + "</span>" +
         topics +
         "</div>" +
         '<div class="card-links">' +
-        '<span>GitHub</span>' +
-        '<span class="sep">·</span>' +
+        '<span><i class="fa-brands fa-github"></i> GitHub</span>' +
+        '<span>·</span>' +
         "<span>" + esc(r.updated) + "</span>" +
         "</div>" +
         "</a>";

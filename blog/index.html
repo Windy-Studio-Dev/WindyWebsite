@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,69 +10,80 @@
   <meta property="og:description" content="Windy 的博客：MC 服务器信息、日常记录与折腾笔记。">
   <link rel="icon" type="image/png" href="../assets/icon.png">
   <title>WindyBlog · Windy 的博客</title>
+  <link rel="stylesheet" href="../assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="../assets/vendor/fontawesome/css/all.min.css">
   <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+  <div class="bg-decor"></div>
 
-  <nav class="nav">
-    <div class="nav-inner">
-      <a href="../index.html" class="nav-brand">
+  <nav class="ws-nav navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html">
         <img src="../assets/icon.png" alt="WindyStudio Logo">
-        <span>Windy<span class="grad">Studio</span></span>
+        <span>Windy<span class="brand-grad">Studio</span></span>
       </a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="../index.html#projects">项目</a></li>
-        <li><a href="../index.html#features">内容</a></li>
-        <li><a href="index.html">博客</a></li>
-        <li><a href="../xe/index.html">Xe笑传</a></li>
-        <li><a href="../index.html#about">关于</a></li>
-      </ul>
-      <button class="nav-burger" id="navBurger" aria-label="菜单">☰</button>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="切换导航" style="color:var(--ws-text);">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="../index.html#projects"><i class="fa-solid fa-code me-1"></i>项目</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#features"><i class="fa-solid fa-newspaper me-1"></i>内容</a></li>
+          <li class="nav-item"><a class="nav-link active" href="index.html"><i class="fa-solid fa-blog me-1"></i>博客</a></li>
+          <li class="nav-item"><a class="nav-link" href="../xe/index.html"><i class="fa-solid fa-face-laugh-squint me-1"></i>Xe笑传</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#about"><i class="fa-solid fa-circle-info me-1"></i>关于</a></li>
+          <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+            <button class="theme-toggle" type="button" aria-label="切换主题"><i class="fa-solid fa-moon"></i></button>
+          </li>
+        </ul>
+      </div>
     </div>
   </nav>
 
   <header class="page-hero">
     <div class="container">
-      <div class="crumb"><a href="../index.html">首页</a> / 博客</div>
-      <h1>📝 WindyBlog</h1>
-      <p class="lead">Windy 的博客，用来记录事情。<br><a href="posts/2025-08-11-server-info.html" class="feature-go">查看最新文章</a></p>
+      <div class="crumb"><a href="../index.html"><i class="fa-solid fa-house me-1"></i>首页</a> / 博客</div>
+      <h1 class="reveal"><i class="fa-solid fa-blog me-2 grad-text"></i>WindyBlog</h1>
+      <p class="lead reveal">Windy 的博客，用来记录事情。</p>
     </div>
   </header>
 
-  <main class="page-content">
+  <main class="ws-section pt-3">
     <div class="container">
       <div class="post-list">
 
         <a class="post-row reveal" href="posts/2025-08-11-server-info.html">
-          <div class="post-date"><b>08</b>2025-08</div>
+          <div class="post-date"><b>08</b><span>2025-08</span></div>
           <div>
             <div class="post-title">服务器IP等信息</div>
-            <div class="post-tags"><span class="chip tag">MC</span><span class="chip tag">服务器</span></div>
-            <div class="post-excerpt">QQ 群、Java/基岩版服务器地址、端口与游玩须知……</div>
+            <div class="post-tags"><span class="ws-chip">MC</span><span class="ws-chip">服务器</span></div>
+            <p class="post-excerpt">QQ 群、Java/基岩版服务器地址、端口与游玩须知……</p>
           </div>
-          <div class="post-arrow">→</div>
+          <div class="post-arrow"><i class="fa-solid fa-arrow-right"></i></div>
         </a>
 
       </div>
     </div>
   </main>
 
-  <footer class="footer">
-    <div class="footer-inner">
+  <footer class="ws-footer">
+    <div class="container">
       <div class="f-brand">
         <img src="../assets/icon.png" alt="">
-        <span>Windy<span class="grad">Studio</span></span>
+        <span>Windy<span class="brand-grad">Studio</span></span>
       </div>
       <div class="f-links">
-        <a href="https://github.com/WindyStudio" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="index.html">Blog</a>
-        <a href="../xe/index.html">Xe笑传</a>
-        <a href="../index.html#about">关于</a>
+        <a href="https://github.com/WindyStudio" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> GitHub</a>
+        <a href="index.html"><i class="fa-solid fa-blog"></i> Blog</a>
+        <a href="../xe/index.html"><i class="fa-solid fa-face-laugh-squint"></i> Xe笑传</a>
+        <a href="../index.html#about"><i class="fa-solid fa-circle-info"></i> 关于</a>
       </div>
       <div class="f-copy">© <span data-year>2026</span> <b>WindyStudio</b> · 龙卷风工作室</div>
     </div>
   </footer>
 
+  <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="../js/main.js"></script>
 </body>
 </html>
