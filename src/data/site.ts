@@ -12,6 +12,7 @@ export interface Project {
   homepage: string;
   updated: string;
   icon: string; // lucide icon name
+  logo?: string; // 项目自身 logo 图片路径（可选）
 }
 
 export const projects: Project[] = [
@@ -26,6 +27,7 @@ export const projects: Project[] = [
     homepage: "https://github.com/Windy-Studio-Dev/EasyDroid",
     updated: "2026-12-05",
     icon: "bot",
+    logo: "/images/projects/easydroid.png",
   },
   {
     name: "WindyAOSP",
@@ -38,6 +40,7 @@ export const projects: Project[] = [
     homepage: "https://github.com/Windy-Studio-Dev/WindyAOSP",
     updated: "2026-12-05",
     icon: "smartphone",
+    logo: "/images/projects/windyaosp.png",
   },
   {
     name: "GIONEE-Phoenix",
@@ -50,6 +53,7 @@ export const projects: Project[] = [
     homepage: "https://github.com/Windy-Studio-Dev/GIONEE-Phoenix",
     updated: "2026-11-28",
     icon: "flame",
+    logo: "/images/projects/gionee-phoenix.png",
   },
   {
     name: "GIONEE-GN3002-Mainline",

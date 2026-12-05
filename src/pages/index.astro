@@ -72,7 +72,11 @@ const projectIcons: Record<string, any> = {
             <a class="ws-card" href={p.homepage} target="_blank" rel="noopener noreferrer">
               <div class="ws-card-top">
                 <h3 class="ws-card-title">
-                  <span class="ic"><IconComp size={16} /></span>
+                  {p.logo ? (
+                    <img class="p-logo" src={p.logo} alt={`${p.name} logo`} width="34" height="34" loading="lazy" />
+                  ) : (
+                    <span class="ic"><IconComp size={16} /></span>
+                  )}
                   {p.name}
                 </h3>
                 <span class="ws-card-stars">
@@ -110,7 +114,7 @@ const projectIcons: Record<string, any> = {
             <BookOpen size={20} />
           </span>
           <h3>WindyBlog</h3>
-          <p>服务器信息、日常记录，用 Markdown 写文章，提交即发布。</p>
+          <p>日常记录与折腾笔记，用 Markdown 写文章，提交即发布到 windybbs.dpdns.org。</p>
           <a class="more" href="/blog">去看看
             <ArrowRight size={14} />
           </a>

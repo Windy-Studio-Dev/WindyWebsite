@@ -3,42 +3,44 @@
    ============================================================ */
 
 :root {
-  --ws-bg: #f8fafc;
-  --ws-bg-soft: #eef2f7;
+  --ws-bg: #fcfdfd;
+  --ws-bg-soft: #f1f6f6;
   --ws-card: #ffffff;
-  --ws-border: #e2e8f0;
-  --ws-text: #0f172a;
-  --ws-text-dim: #64748b;
-  --ws-accent: #4f46e5;
-  --ws-accent-soft: #eef2ff;
-  --ws-accent-2: #7c3aed;
-  --ws-success: #059669;
-  --ws-warn: #d97706;
-  --ws-danger: #dc2626;
-  --ws-shadow: 0 1px 3px rgba(15, 23, 42, .06), 0 4px 12px rgba(15, 23, 42, .05);
-  --ws-shadow-lg: 0 8px 30px rgba(15, 23, 42, .12);
-  --ws-radius: 14px;
-  --ws-radius-sm: 9px;
+  --ws-border: #e3ebeb;
+  --ws-text: #0c1a1a;
+  --ws-text-dim: #5d7373;
+  --ws-accent: #0e9f8a;
+  --ws-accent-soft: #e4f6f2;
+  --ws-accent-2: #0ea5c9;
+  --ws-success: #0e9f6e;
+  --ws-warn: #d98a04;
+  --ws-danger: #d64045;
+  --ws-gradient: linear-gradient(135deg, #0e9f8a 0%, #0ea5c9 100%);
+  --ws-shadow: 0 1px 3px rgba(12, 26, 26, .05), 0 4px 12px rgba(12, 26, 26, .04);
+  --ws-shadow-lg: 0 10px 32px rgba(12, 26, 26, .1);
+  --ws-radius: 16px;
+  --ws-radius-sm: 10px;
   --ws-header-h: 64px;
   --ws-font: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
   --ws-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
 }
 
 [data-theme="dark"] {
-  --ws-bg: #0b1220;
-  --ws-bg-soft: #101b31;
-  --ws-card: #0f1a2e;
-  --ws-border: #1e2d47;
-  --ws-text: #e6edf7;
-  --ws-text-dim: #8b9bb4;
-  --ws-accent: #818cf8;
-  --ws-accent-soft: #1e2946;
-  --ws-accent-2: #a78bfa;
-  --ws-success: #34d399;
-  --ws-warn: #fbbf24;
-  --ws-danger: #f87171;
-  --ws-shadow: 0 1px 3px rgba(0, 0, 0, .35), 0 6px 20px rgba(0, 0, 0, .25);
-  --ws-shadow-lg: 0 10px 40px rgba(0, 0, 0, .5);
+  --ws-bg: #0b1515;
+  --ws-bg-soft: #101f1f;
+  --ws-card: #0f1d1d;
+  --ws-border: #1d3232;
+  --ws-text: #e4f0f0;
+  --ws-text-dim: #8ba8a8;
+  --ws-accent: #34d3b8;
+  --ws-accent-soft: #12302b;
+  --ws-accent-2: #3fc4e8;
+  --ws-success: #34d39a;
+  --ws-warn: #f0b429;
+  --ws-danger: #f2676a;
+  --ws-gradient: linear-gradient(135deg, #34d3b8 0%, #3fc4e8 100%);
+  --ws-shadow: 0 1px 3px rgba(0, 0, 0, .4), 0 6px 22px rgba(0, 0, 0, .3);
+  --ws-shadow-lg: 0 12px 44px rgba(0, 0, 0, .55);
 }
 
 * { box-sizing: border-box; }
@@ -100,7 +102,7 @@ img { max-width: 100%; height: auto; }
   color: var(--ws-text);
 }
 .ws-logo img { width: 30px; height: 30px; border-radius: 8px; }
-.ws-logo .grad { background: linear-gradient(135deg, var(--ws-accent), var(--ws-accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ws-logo .grad { background: var(--ws-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .ws-nav {
   display: flex;
@@ -140,6 +142,17 @@ img { max-width: 100%; height: auto; }
   position: relative;
   overflow: hidden;
 }
+.ws-hero::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  right: -15%;
+  width: 620px;
+  height: 620px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--ws-accent) 14%, transparent) 0%, transparent 70%);
+  pointer-events: none;
+}
 .ws-hero .ws-container { position: relative; z-index: 2; }
 
 .ws-hero-eyebrow {
@@ -163,7 +176,7 @@ img { max-width: 100%; height: auto; }
   letter-spacing: -.02em;
 }
 .ws-hero h1 .grad {
-  background: linear-gradient(135deg, var(--ws-accent) 0%, var(--ws-accent-2) 60%, var(--ws-accent) 100%);
+  background: var(--ws-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -246,6 +259,14 @@ img { max-width: 100%; height: auto; }
   background: var(--ws-accent-soft);
   color: var(--ws-accent);
 }
+.ws-card-title .p-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  object-fit: cover;
+  border: 1px solid var(--ws-border);
+  background: var(--ws-card);
+}
 .ws-card-stars {
   display: inline-flex;
   align-items: center;
@@ -306,8 +327,8 @@ img { max-width: 100%; height: auto; }
   margin-bottom: 16px;
 }
 .ws-feature .ic.purple { background: var(--ws-accent-soft); color: var(--ws-accent); }
-.ws-feature .ic.teal { background: #ccfbf1; color: #0d9488; }
-[data-theme="dark"] .ws-feature .ic.teal { background: #134e4a; color: #5eead4; }
+.ws-feature .ic.teal { background: var(--ws-accent-soft); color: var(--ws-accent-2); }
+[data-theme="dark"] .ws-feature .ic.teal { background: #12302b; color: #3fc4e8; }
 .ws-feature h3 { margin: 0 0 8px; font-size: 1.1rem; font-weight: 700; }
 .ws-feature p { margin: 0 0 16px; color: var(--ws-text-dim); font-size: .92rem; }
 .ws-feature .more { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; font-weight: 600; }
@@ -361,6 +382,15 @@ img { max-width: 100%; height: auto; }
 
 /* ============ 文章列表 ============ */
 .post-list { display: flex; flex-direction: column; gap: 14px; }
+.post-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 60px 0;
+  color: var(--ws-text-dim);
+}
+.post-empty p { margin: 0; font-size: .95rem; }
 .post-row {
   background: var(--ws-card);
   border: 1px solid var(--ws-border);
@@ -494,7 +524,7 @@ img { max-width: 100%; height: auto; }
 .mt-3 { margin-top: 16px; }
 .text-dim { color: var(--ws-text-dim); }
 .grad-text {
-  background: linear-gradient(135deg, var(--ws-accent), var(--ws-accent-2));
+  background: var(--ws-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

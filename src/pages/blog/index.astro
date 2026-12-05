@@ -1,6 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { ArrowLeft } from "lucide-astro";
+import { ArrowLeft, BookOpen } from "lucide-astro";
 import { getCollection } from "astro:content";
 
 const posts = (await getCollection("blog")).sort(
@@ -9,7 +9,7 @@ const posts = (await getCollection("blog")).sort(
 const slugOf = (id: string) => id.replace(/\.(md|mdx)$/, "");
 ---
 
-<Layout title="WindyBlog" description="WindyBlog —— 服务器信息与日常记录，Markdown 写作。">
+<Layout title="WindyBlog" description="WindyBlog —— 日常记录与折腾笔记，Markdown 写作。">
   <section class="ws-banner">
     <div class="ws-container">
       <a class="ws-back" href="/">
@@ -18,13 +18,14 @@ const slugOf = (id: string) => id.replace(/\.(md|mdx)$/, "");
       </a>
       <h1>WindyBlog</h1>
       <div class="meta">
-        <span>博客 · 用 Markdown 写文章，提交即发布</span>
+        <span>日常记录 · 用 Markdown 写文章，提交即发布</span>
       </div>
     </div>
   </section>
 
   <section class="ws-section">
     <div class="ws-container">
+      {posts.length > 0 ? (
       <div class="post-list">
         {
           posts.map((post) => (
@@ -32,7 +33,7 @@ const slugOf = (id: string) => id.replace(/\.(md|mdx)$/, "");
               <div>
                 <div class="post-title">{post.data.title}</div>
                 <time>{post.data.date.toISOString().slice(0, 10)}</time>
-                <p class="post-desc">{post.data.description}</p>
+                {post.data.description && <p class="post-desc">{post.data.description}</p>}
                 <div class="post-tags">
                   {(post.data.tags ?? []).map((tag: string) => <span class="ws-chip">{tag}</span>)}
                 </div>
@@ -41,6 +42,12 @@ const slugOf = (id: string) => id.replace(/\.(md|mdx)$/, "");
           ))
         }
       </div>
+      ) : (
+        <div class="post-empty">
+          <BookOpen size={28} />
+          <p>还没有文章，先写一篇 Markdown 吧。</p>
+        </div>
+      )}
     </div>
   </section>
 </Layout>
