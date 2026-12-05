@@ -32,7 +32,7 @@
    - **Build output directory（输出目录）**：`/`
    - **Production branch**：`main`
 4. 点 **Save and Deploy**。之后每次 `git push` 到 `main` 都会自动触发构建部署
-5. 访问 `<项目名>.pages.dev`（本项目为 `windystudio.pages.dev`）
+5. 访问 `<项目名>.pages.dev`（本项目为 `windywebsite.pages.dev`，另绑有自定义域名 `windybbs.dpdns.org`）
 
 > 站点是纯静态零构建（框架已本地打包进 `assets/vendor/`），所以构建命令留空、直接发布仓库根目录即可。
 
