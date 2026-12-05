@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WindyStudio — 风中工作室的官网：开源项目、博客与整活归档。">
+  <meta name="author" content="WindyStudio">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="WindyStudio · 风中工作室">
+  <meta property="og:description" content="来自风中的程序员组织 —— 开源 · 捣鼓 · 整活">
+  <meta property="og:image" content="assets/icon.png">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <title>WindyStudio · 风中工作室</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ======== 导航 ======== -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">
+        <img src="assets/icon.png" alt="WindyStudio Logo">
+        <span>Windy<span class="grad">Studio</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#projects">项目</a></li>
+        <li><a href="#features">内容</a></li>
+        <li><a href="blog/index.html">博客</a></li>
+        <li><a href="xe/index.html">Xe笑传</a></li>
+        <li><a href="#about">关于</a></li>
+      </ul>
+      <button class="nav-burger" id="navBurger" aria-label="菜单">☰</button>
+    </div>
+  </nav>
+
+  <!-- ======== Hero ======== -->
+  <header class="hero">
+    <div class="container hero-inner">
+      <span class="hero-eyebrow">🍃 WindyStudio · 风中工作室</span>
+      <h1>风起的地方，就是我们的<span class="grad">工作室</span>。</h1>
+      <p class="tagline">我们来自风中，热爱代码与游戏。聚集着开源安卓模拟器、AOSP 系统移植、游戏模组与各种整活项目。</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">浏览项目</a>
+        <a href="blog/index.html" class="btn">📝 博客</a>
+        <a href="https://github.com/WindyStudio" target="_blank" rel="noopener noreferrer" class="btn">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======== 开源项目 ======== -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-kicker">Projects</div>
+        <h2 class="section-title">开源项目</h2>
+        <p class="section-sub">从安卓生态到游戏模组，我们用代码把想法变成现实。</p>
+      </div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ======== 博客与整活 ======== -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-kicker">Archive</div>
+        <h2 class="section-title">博客与整活</h2>
+        <p class="section-sub">WindyBlog 记录我们的世界，Xe笑传记录 Xe 服主的"英雄事迹"。</p>
+      </div>
+      <div class="feature-row">
+        <a class="feature-tile reveal" href="blog/index.html">
+          <div class="feature-body">
+            <h3>📝 WindyBlog</h3>
+            <p>Windy 的博客：MC 服务器信息、日常记录与折腾笔记。Java / Bedrock 双端。</p>
+            <span class="feature-go" style="color:var(--primary);">进入博客 <span class="arr">→</span></span>
+          </div>
+        </a>
+        <a class="feature-tile reveal" href="xe/index.html">
+          <div class="feature-body">
+            <h3>😂 Xe笑传之澄迟办</h3>
+            <p>记录乐子 Xe 腐竹的英雄事迹：DDOS、刷屏、统治 MC 服务器…… 全都非常乐子。</p>
+            <span class="feature-go" style="color:var(--accent);">围观乐子 <span class="arr">→</span></span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== 关于 ======== -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="section-kicker">About</div>
+        <h2 class="section-title">关于 WindyStudio</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-logo reveal">
+          <img src="assets/icon.png" alt="WindyStudio Logo">
+          <div class="org-name">WindyStudio</div>
+          <div class="org-sub">github.com/WindyStudio</div>
+        </div>
+        <div class="about-text reveal">
+          <p><b>WindyStudio（风中工作室）</b> 是一个个人程序员组织，由创始人 <b>Xiaofei</b>（<code>Windy-Xiaofei</code>）创立。</p>
+          <p>我们专注于 <b>Android 生态</b>：开源安卓模拟器 <b>EasyDroid</b>、实验性 <b>WindyAOSP</b>、让金立手机重获新生的 <b>GIONEE-Phoenix</b>，以及 lk2nd 主线移植。偶尔写写游戏模组，或者干脆整点活。</p>
+          <p>座右铭：<b>" Like games and coding. "</b></p>
+        </div>
+      </div>
+
+      <div style="height: 44px;"></div>
+
+      <div class="section-head reveal">
+        <div class="section-kicker">Members</div>
+        <h2 class="section-title">成员</h2>
+      </div>
+      <div class="member reveal" style="margin-bottom: 52px;">
+        <img src="https://avatars.githubusercontent.com/u/164629664?v=4" alt="Windy-Xiaofei">
+        <div>
+          <div class="m-name">Windy-Xiaofei <span class="owner-badge">Owner</span></div>
+          <div class="m-role">@WindyStudio · 中国 · Like games and coding 🍃</div>
+        </div>
+      </div>
+
+      <div class="section-head reveal">
+        <div class="section-kicker">Milestones</div>
+        <h2 class="section-title">组织大事记</h2>
+      </div>
+      <ul class="timeline">
+        <li class="reveal"><span class="tl-time">2024-12</span><div><div class="tl-title">GSPlayer</div><div class="tl-desc">Swift 音乐播放器小试牛刀。</div></div></li>
+        <li class="reveal"><span class="tl-time">2025-07</span><div><div class="tl-title">Xe笑传诞生</div><div class="tl-desc">Xe 腐竹的英雄事迹开始被记录，乐子永流传。</div></div></li>
+        <li class="reveal"><span class="tl-time">2025-08</span><div><div class="tl-title">WindyBlog 上线</div><div class="tl-desc">Windy 的 MC 服务器与日常记录开张。</div></div></li>
+        <li class="reveal"><span class="tl-time">2026-11</span><div><div class="tl-title">Phoenix 计划启动</div><div class="tl-desc">让金立手机运行 LineageOS，多设备主线移植。</div></div></li>
+        <li class="reveal"><span class="tl-time">2026-12</span><div><div class="tl-title">EasyDroid 与 WindyAOSP</div><div class="tl-desc">开源安卓模拟器与实验性 AOSP 系统项目启航。</div></div></li>
+        <li class="reveal"><span class="tl-time">今天</span><div><div class="tl-title">WindyWebsite 上线</div><div class="tl-desc">全新静态站点，托管于 Cloudflare Pages。</div></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ======== 页脚 ======== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="f-brand">
+        <img src="assets/icon.png" alt="">
+        <span>Windy<span class="grad">Studio</span></span>
+      </div>
+      <div class="f-links">
+        <a href="https://github.com/WindyStudio" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="blog/index.html">Blog</a>
+        <a href="xe/index.html">Xe笑传</a>
+        <a href="#about">关于</a>
+      </div>
+      <div class="f-copy">© <span data-year>2026</span> <b>WindyStudio</b> · 风中工作室 · 用 🍃 爱与代码构建</div>
+    </div>
+  </footer>
+
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+  <script>window.WindyProjects.render("projectsGrid");</script>
+</body>
+</html>
