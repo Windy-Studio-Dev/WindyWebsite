@@ -1,6 +1,6 @@
 # 🍃 WindyWebsite
 
-**WindyStudio（风中工作室）** 官网 —— 纯静态站点，托管于 Cloudflare Pages。
+**WindyStudio（龙卷风工作室）** 官网 —— 纯静态站点，托管于 Cloudflare Pages。
 
 ## 结构
 
@@ -35,6 +35,13 @@ npx serve .
 - 项目卡片：编辑 `js/projects.js` 的 `repos` 数组
 - 新文章：在 `blog/posts/` 或 `xe/posts/` 加 HTML，并在对应 `index.html` 登记
 
+## 许可
+
+本仓库采用 **双许可**：
+
+- **代码**（HTML / CSS / JS 等源码）→ [MIT](LICENSE)
+- **内容**（博客文章、截图、归档等非代码素材）→ [CC BY-NC 4.0](LICENSE-CONTENT)
+
 ---
 
-© WindyStudio · 风中工作室 · With 🍃 love and code
+© WindyStudio · 龙卷风工作室 · With 🍃 love and code
