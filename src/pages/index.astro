@@ -1,0 +1,173 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { Bot, Smartphone, Flame, Cpu, Settings, Gamepad2, Box, Rocket, BookOpen, Laugh, ArrowRight, Star, Github, Wind } from "lucide-astro";
+import { projects, langColors, timeline } from "../data/site";
+import { getCollection, type CollectionEntry } from "astro:content";
+
+// 收集内容，用于「最新内容」入口
+const blogPosts = (await getCollection("blog")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const xePosts = (await getCollection("xe")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+// 语言配色兜底
+const langColor = (l: string) => langColors[l] ?? "#8b949e";
+
+// 项目图标映射（lucide 组件需显式导入）
+const projectIcons: Record<string, any> = {
+  bot: Bot,
+  smartphone: Smartphone,
+  flame: Flame,
+  cpu: Cpu,
+  settings: Settings,
+  "gamepad-2": Gamepad2,
+};
+---
+
+<Layout title="WindyStudio · 龙卷风工作室" description="Tiny ideas, Big winds. — 开源安卓生态、游戏模组与整活归档。">
+  <!-- Hero -->
+  <section class="ws-hero">
+    <div class="ws-container">
+      <span class="ws-hero-eyebrow">
+        <Wind size={16} />
+        Windy·Studio
+      </span>
+      <h1>
+        Tiny ideas,<br /><span class="grad">Big winds.</span>
+      </h1>
+      <p>
+        WindyStudio（龙卷风工作室）—— 一个开源安卓生态、游戏模组与整活归档的小工作室。
+        用开源图标、脚手架和 Markdown，把有趣的小想法吹成大风。
+      </p>
+      <div>
+        <a class="ws-cta primary" href="#projects">
+          <Rocket size={16} />
+          看项目
+        </a>
+        <a class="ws-cta ghost" href="/blog">
+          <BookOpen size={16} />
+          博客
+        </a>
+        <a class="ws-cta ghost" href="/xe">
+          <Laugh size={16} />
+          Xe笑传
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 项目 -->
+  <section class="ws-section" id="projects">
+    <div class="ws-container">
+      <h2 class="sec-title">项目</h2>
+      <p class="sec-sub">GitHub 上的开源与整活仓库。</p>
+
+      <div class="ws-grid">
+        {
+          projects.map((p) => {
+            const IconComp = projectIcons[p.icon] ?? Box;
+            return (
+            <a class="ws-card" href={p.homepage} target="_blank" rel="noopener noreferrer">
+              <div class="ws-card-top">
+                <h3 class="ws-card-title">
+                  <span class="ic"><IconComp size={16} /></span>
+                  {p.name}
+                </h3>
+                <span class="ws-card-stars">
+                  <Star class="gold" size={12} fill="currentColor" />
+                  {p.stars}
+                </span>
+              </div>
+              <p class="ws-card-desc">{p.desc}</p>
+              <div class="ws-card-metas">
+                <span class="ws-chip lang"><span class="dot" style={`background:${langColor(p.lang)}`}></span>{p.lang}</span>
+                <span class="ws-chip">{p.license}</span>
+                {p.topics.slice(0, 3).map((t) => <span class="ws-chip">{t}</span>)}
+              </div>
+              <div class="ws-card-foot">
+                <Github size={14} />
+                GitHub · <span class="mono">{p.name}</span>
+              </div>
+            </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 内容入口 -->
+  <section class="ws-section alt" id="content">
+    <div class="ws-container">
+      <h2 class="sec-title">内容</h2>
+      <p class="sec-sub">博客与 Xe笑传，都支持 Markdown 写作。</p>
+
+      <div class="ws-feature-row">
+        <div class="ws-feature">
+          <span class="ic purple">
+            <BookOpen size={20} />
+          </span>
+          <h3>WindyBlog</h3>
+          <p>服务器信息、日常记录，用 Markdown 写文章，提交即发布。</p>
+          <a class="more" href="/blog">去看看
+            <ArrowRight size={14} />
+          </a>
+        </div>
+
+        <div class="ws-feature">
+          <span class="ic teal">
+            <Laugh size={20} />
+          </span>
+          <h3>Xe笑传之澄迟办</h3>
+          <p>记录乐子 Xe 腐竹的英雄事迹，全都是乐子。用 Markdown 持续记录。</p>
+          <a class="more" href="/xe">去乐子
+            <ArrowRight size={14} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section class="ws-section" id="about">
+    <div class="ws-container">
+      <h2 class="sec-title">关于</h2>
+      <p class="sec-sub">Tiny ideas, Big winds. —— 龙卷风工作室。</p>
+
+      <div class="about-grid">
+        <div>
+          <div class="about-logo">
+            <img src="/assets/icon.png" alt="WindyStudio Logo" width="54" height="54" />
+            <div>
+              <h3>WindyStudio · 龙卷风工作室</h3>
+              <p>创始人 Xiaofei (@Windy-Xiaofei)</p>
+            </div>
+          </div>
+          <p class="text-dim">
+            原 windyblog 与 Xe-hero-exploits 的内容已整合于此。网站用
+            <b class="mono">Astro</b> 构建，文章用 <b class="mono">Markdown</b>
+            编写，纯静态部署在 Cloudflare Pages 上。
+          </p>
+          <div class="mt-3">
+            <a class="ws-cta ghost" href="https://github.com/Windy-Studio-Dev" target="_blank" rel="noopener noreferrer">
+              <Github size={16} />
+              GitHub 组织
+            </a>
+          </div>
+        </div>
+
+        <ul class="ws-timeline">
+          {timeline.map((t) => (
+            <li>
+              <div class="date">{t.date}</div>
+              <h4>{t.title}</h4>
+              <p>{t.desc}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,98 @@
+---
+// 这是 Astro 布局，为页面提供统一 header / footer / 主题切换
+// props: title, description
+import { Moon, Sun, Github } from "lucide-astro";
+import "../styles/global.css";
+
+const { title, description } = Astro.props;
+const pageTitle = title ? `${title} · WindyStudio` : "WindyStudio · 龙卷风工作室";
+const pageDesc =
+  description ??
+  "WindyStudio（龙卷风工作室）—— Tiny ideas, Big winds. 开源安卓生态、游戏模组与整活归档。";
+---
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDesc} />
+    <link rel="icon" type="image/png" href="/assets/icon.png" />
+    <script>
+      // 主题初始化：读 localStorage，默认浅色
+      (function () {
+        var saved = localStorage.getItem("ws-theme");
+        if (saved === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <header class="ws-header">
+      <div class="ws-container">
+        <a href="/" class="ws-logo">
+          <img src="/assets/icon.png" alt="WindyStudio" width="30" height="30" />
+          <span>Windy<span class="grad">Studio</span></span>
+        </a>
+
+        <nav class="ws-nav" aria-label="主导航">
+          <a href="/#projects">项目</a>
+          <a href="/blog">博客</a>
+          <a href="/xe">Xe笑传</a>
+          <a href="/#about">关于</a>
+        </nav>
+
+        <button class="ws-theme-btn" id="themeBtn" type="button" aria-label="切换主题">
+          <span class="moon"><Moon size={17} /></span>
+          <span class="sun"><Sun size={17} /></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="ws-footer">
+      <div class="ws-container">
+        <div class="f-brand">
+          <img src="/assets/icon.png" alt="" width="22" height="22" />
+          <span>Windy<span class="grad">Studio</span></span>
+        </div>
+
+        <div class="f-links">
+          <a href="https://github.com/Windy-Studio-Dev" target="_blank" rel="noopener noreferrer">
+            <Github size={14} />
+            GitHub
+          </a>
+          <a href="https://windybbs.dpdns.org" target="_blank" rel="noopener noreferrer">Blog</a>
+          <a href="/xe">Xe笑传</a>
+        </div>
+
+        <div class="f-copy">
+          © <span id="year">2026</span> <b>WindyStudio</b> · 龙卷风工作室 · Tiny ideas, Big winds.
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // 主题切换
+      var btn = document.getElementById("themeBtn");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          var root = document.documentElement;
+          var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          localStorage.setItem("ws-theme", next);
+        });
+      }
+      // 年份
+      var y = document.getElementById("year");
+      if (y) y.textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

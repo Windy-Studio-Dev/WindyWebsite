@@ -1,0 +1,43 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { ArrowLeft, Calendar } from "lucide-astro";
+import { getCollection, render } from "astro:content";
+import type { GetStaticPaths } from "astro";
+
+export const getStaticPaths = (async () => {
+  const posts = await getCollection("blog");
+  const toSlug = (id: string) => id.replace(/\.(md|mdx)$/, "");
+  return posts.map((entry) => ({
+    params: { slug: toSlug(entry.id) },
+    props: { entry },
+  }));
+}) satisfies GetStaticPaths;
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Layout title={entry.data.title} description={entry.data.description}>
+  <section class="ws-banner">
+    <div class="ws-container">
+      <a class="ws-back" href="/blog">
+        <ArrowLeft size={14} />
+        返回 WindyBlog
+      </a>
+      <h1>{entry.data.title}</h1>
+      <div class="meta">
+        <span>
+          <Calendar size={14} />
+          {entry.data.date.toISOString().slice(0, 10)}
+        </span>
+        {(entry.data.tags ?? []).map((tag: string) => (
+          <span class="ws-chip">{tag}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <article class="ws-article">
+    <Content />
+  </article>
+</Layout>

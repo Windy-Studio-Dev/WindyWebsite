@@ -1,0 +1,46 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { ArrowLeft } from "lucide-astro";
+import { getCollection } from "astro:content";
+
+const posts = (await getCollection("xe")).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const slugOf = (id: string) => id.replace(/\.(md|mdx)$/, "");
+---
+
+<Layout title="Xe笑传之澄迟办" description="Xe笑传 —— 记录乐子 Xe 腐竹的英雄事迹，全都是乐子。">
+  <section class="ws-banner">
+    <div class="ws-container">
+      <a class="ws-back" href="/">
+        <ArrowLeft size={14} />
+        返回首页
+      </a>
+      <h1>Xe笑传之澄迟办</h1>
+      <div class="meta">
+        <span>记录乐子 Xe 腐竹的英雄事迹，全部都非常乐子</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ws-section">
+    <div class="ws-container">
+      <div class="post-list">
+        {
+          posts.map((post) => (
+            <a class="post-row" href={`/xe/${slugOf(post.id)}/`}>
+              <div>
+                <div class="post-title">{post.data.title}</div>
+                <time>{post.data.date.toISOString().slice(0, 10)}</time>
+                <p class="post-desc">{post.data.description}</p>
+                <div class="post-tags">
+                  {(post.data.tags ?? []).map((tag: string) => <span class="ws-chip">{tag}</span>)}
+                </div>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>
