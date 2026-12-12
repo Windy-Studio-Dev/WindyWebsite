@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { Bot, Smartphone, Flame, Cpu, Settings, Gamepad2, Box, Rocket, BookOpen, Laugh, ArrowRight, Star, Github, Wind } from "lucide-astro";
+import { Bot, Smartphone, Flame, Cpu, Settings, Gamepad2, AudioLines, Box, Rocket, BookOpen, Laugh, ArrowRight, Star, Github, Wind } from "lucide-astro";
 import { projects, langColors, timeline } from "../data/site";
 import { getCollection, type CollectionEntry } from "astro:content";
 
@@ -23,6 +23,7 @@ const projectIcons: Record<string, any> = {
   cpu: Cpu,
   settings: Settings,
   "gamepad-2": Gamepad2,
+  "audio-lines": AudioLines,
 };
 ---
 
