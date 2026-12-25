@@ -18,26 +18,26 @@ const { Content } = await render(entry);
 ---
 
 <Layout title={entry.data.title} description={entry.data.description}>
-  <section class="ws-banner">
-    <div class="ws-container">
-      <a class="ws-back" href="/xe">
+  <section class="m3-banner">
+    <div class="m3-container">
+      <a class="m3-back" href="/xe">
         <ArrowLeft size={14} />
         返回 Xe笑传
       </a>
-      <h1>{entry.data.title}</h1>
-      <div class="meta">
-        <span>
+      <h1 class="md-typescale-headline-large">{entry.data.title}</h1>
+      <div class="m3-meta">
+        <span class="m3-meta-item">
           <Calendar size={14} />
           {entry.data.date.toISOString().slice(0, 10)}
         </span>
         {(entry.data.tags ?? []).map((tag: string) => (
-          <span class="ws-chip">{tag}</span>
+          <span class="m3-chip">{tag}</span>
         ))}
       </div>
     </div>
   </section>
 
-  <article class="ws-article">
+  <article class="m3-article">
     <Content />
   </article>
 </Layout>

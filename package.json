@@ -9,6 +9,9 @@
     "preview": "astro preview"
   },
   "dependencies": {
+    "@fontsource-variable/roboto": "^5.3.1",
+    "@material/material-color-utilities": "0.3.0",
+    "@material/web": "^2.5.0",
     "astro": "^7.4.14",
     "lucide-astro": "^0.556.0"
   }

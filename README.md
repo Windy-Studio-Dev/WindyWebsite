@@ -5,6 +5,7 @@
 ## 技术栈
 
 - **Astro 7** —— 静态站点生成（SSG），零 JS 运行时开销
+- **Material Design 3** —— `@material/web` 官方 Web Components + `@material/material-color-utilities` 生成的 M3 色板
 - **Markdown 内容** —— `src/content/blog/` 与 `src/content/xe/`，写 Markdown 即发布
 - **lucide-astro** —— 开源图标库（浅色主题默认 + 深色主题切换，无 emoji）
 
@@ -25,7 +26,7 @@
 │   ├── data/site.ts        # 项目 / 时间线数据
 │   ├── layouts/Layout.astro# 统一布局（header / footer / 主题切换）
 │   ├── pages/              # 路由（首页 / blog / xe / 404 / 文章详情）
-│   └── styles/global.css   # 全局样式（CSS 变量、浅色默认 / 深色切换）
+│   └── styles/global.css   # 全局样式（M3 tokens、浅色默认 / 深色切换）
 └── Archive/Xe-hero-exploits# Xe-hero-exploits 原始归档（保留）
 ```
 

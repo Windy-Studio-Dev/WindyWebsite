@@ -1,8 +1,8 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { Bot, Smartphone, Flame, Cpu, Settings, Gamepad2, AudioLines, Box, Rocket, BookOpen, Laugh, ArrowRight, Star, Github, Wind } from "lucide-astro";
+import { Bot, Smartphone, Flame, Cpu, Settings, Gamepad2, AudioLines, Box, BookOpen, Laugh, Star, Github, Wind } from "lucide-astro";
 import { projects, langColors, timeline } from "../data/site";
-import { getCollection, type CollectionEntry } from "astro:content";
+import { getCollection } from "astro:content";
 
 // 收集内容，用于「最新内容」入口
 const blogPosts = (await getCollection("blog")).sort(
@@ -29,69 +29,65 @@ const projectIcons: Record<string, any> = {
 
 <Layout title="WindyStudio · 龙卷风工作室" description="Tiny ideas, Big winds. — 开源安卓生态、游戏模组与整活归档。">
   <!-- Hero -->
-  <section class="ws-hero">
-    <div class="ws-container">
-      <span class="ws-hero-eyebrow">
-        <Wind size={16} />
-        Windy·Studio
-      </span>
-      <h1>
-        Tiny ideas,<br /><span class="grad">Big winds.</span>
-      </h1>
-      <p>
-        WindyStudio（龙卷风工作室）—— 一个开源安卓生态、游戏模组与整活归档的小工作室。
-        用开源图标、脚手架和 Markdown，把有趣的小想法吹成大风。
-      </p>
-      <div>
-        <a class="ws-cta primary" href="#projects">
-          <Rocket size={16} />
-          看项目
-        </a>
-        <a class="ws-cta ghost" href="/blog">
-          <BookOpen size={16} />
-          博客
-        </a>
-        <a class="ws-cta ghost" href="/xe">
-          <Laugh size={16} />
-          Xe笑传
-        </a>
+  <section class="m3-hero">
+    <div class="m3-container">
+      <div class="m3-hero-panel">
+        <span class="m3-hero-eyebrow">
+          <Wind size={16} />
+          Windy·Studio
+        </span>
+        <h1 class="m3-hero-title md-typescale-display-large">
+          Tiny ideas,<br /><span class="m3-accent">Big winds.</span>
+        </h1>
+        <p class="m3-hero-lead md-typescale-body-large">
+          WindyStudio（龙卷风工作室）—— 一个开源安卓生态、游戏模组与整活归档的小工作室。
+          用开源图标、脚手架和 Markdown，把有趣的小想法吹成大风。
+        </p>
+        <div class="m3-hero-actions">
+          <md-filled-button href="#projects">看项目</md-filled-button>
+          <md-outlined-button href="/blog">博客</md-outlined-button>
+          <md-outlined-button href="/xe">Xe笑传</md-outlined-button>
+        </div>
+        <Wind class="m3-hero-deco" size={280} aria-hidden="true" />
       </div>
     </div>
   </section>
 
   <!-- 项目 -->
-  <section class="ws-section" id="projects">
-    <div class="ws-container">
-      <h2 class="sec-title">项目</h2>
-      <p class="sec-sub">GitHub 上的开源与整活仓库。</p>
+  <section class="m3-section" id="projects">
+    <div class="m3-container">
+      <div class="m3-section-head">
+        <h2 class="m3-section-title md-typescale-headline-medium">项目</h2>
+        <p class="m3-section-sub md-typescale-body-medium">GitHub 上的开源与整活仓库。</p>
+      </div>
 
-      <div class="ws-grid">
+      <div class="m3-card-grid">
         {
           projects.map((p) => {
             const IconComp = projectIcons[p.icon] ?? Box;
             return (
-            <a class="ws-card" href={p.homepage} target="_blank" rel="noopener noreferrer">
-              <div class="ws-card-top">
-                <h3 class="ws-card-title">
+            <a class="m3-card" href={p.homepage} target="_blank" rel="noopener noreferrer">
+              <div class="m3-card-top">
+                <h3 class="m3-card-title md-typescale-title-medium">
                   {p.logo ? (
-                    <img class="p-logo" src={p.logo} alt={`${p.name} logo`} width="34" height="34" loading="lazy" />
+                    <img class="m3-card-logo" src={p.logo} alt={`${p.name} logo`} width="40" height="40" loading="lazy" />
                   ) : (
-                    <span class="ic"><IconComp size={16} /></span>
+                    <span class="m3-card-icon"><IconComp size={20} /></span>
                   )}
                   {p.name}
                 </h3>
-                <span class="ws-card-stars">
-                  <Star class="gold" size={12} fill="currentColor" />
+                <span class="m3-card-stars">
+                  <Star size={14} fill="currentColor" />
                   {p.stars}
                 </span>
               </div>
-              <p class="ws-card-desc">{p.desc}</p>
-              <div class="ws-card-metas">
-                <span class="ws-chip lang"><span class="dot" style={`background:${langColor(p.lang)}`}></span>{p.lang}</span>
-                <span class="ws-chip">{p.license}</span>
-                {p.topics.slice(0, 3).map((t) => <span class="ws-chip">{t}</span>)}
+              <p class="m3-card-desc md-typescale-body-medium">{p.desc}</p>
+              <div class="m3-chips">
+                <span class="m3-chip m3-chip--lang"><span class="m3-chip-dot" style={`background:${langColor(p.lang)}`}></span>{p.lang}</span>
+                <span class="m3-chip">{p.license}</span>
+                {p.topics.slice(0, 3).map((t) => <span class="m3-chip">{t}</span>)}
               </div>
-              <div class="ws-card-foot">
+              <div class="m3-card-foot">
                 <Github size={14} />
                 GitHub · <span class="mono">{p.name}</span>
               </div>
@@ -104,66 +100,63 @@ const projectIcons: Record<string, any> = {
   </section>
 
   <!-- 内容入口 -->
-  <section class="ws-section alt" id="content">
-    <div class="ws-container">
-      <h2 class="sec-title">内容</h2>
-      <p class="sec-sub">博客与 Xe笑传，都支持 Markdown 写作。</p>
+  <section class="m3-section m3-section--tint" id="content">
+    <div class="m3-container">
+      <div class="m3-section-head">
+        <h2 class="m3-section-title md-typescale-headline-medium">内容</h2>
+        <p class="m3-section-sub md-typescale-body-medium">博客与 Xe笑传，都支持 Markdown 写作。</p>
+      </div>
 
-      <div class="ws-feature-row">
-        <div class="ws-feature">
-          <span class="ic purple">
-            <BookOpen size={20} />
+      <div class="m3-feature-grid">
+        <article class="m3-feature">
+          <span class="m3-feature-icon">
+            <BookOpen size={22} />
           </span>
-          <h3>WindyBlog</h3>
-          <p>日常记录与折腾笔记，用 Markdown 写文章，提交即发布到 windybbs.dpdns.org。</p>
-          <a class="more" href="/blog">去看看
-            <ArrowRight size={14} />
-          </a>
-        </div>
+          <h3 class="m3-feature-title md-typescale-title-large">WindyBlog</h3>
+          <p class="m3-feature-desc md-typescale-body-medium">日常记录与折腾笔记，用 Markdown 写文章，提交即发布到 windybbs.dpdns.org。</p>
+          <md-text-button href="/blog">去看看</md-text-button>
+        </article>
 
-        <div class="ws-feature">
-          <span class="ic teal">
-            <Laugh size={20} />
+        <article class="m3-feature">
+          <span class="m3-feature-icon">
+            <Laugh size={22} />
           </span>
-          <h3>Xe笑传之澄迟办</h3>
-          <p>记录乐子 Xe 腐竹的英雄事迹，全都是乐子。用 Markdown 持续记录。</p>
-          <a class="more" href="/xe">去乐子
-            <ArrowRight size={14} />
-          </a>
-        </div>
+          <h3 class="m3-feature-title md-typescale-title-large">Xe笑传之澄迟办</h3>
+          <p class="m3-feature-desc md-typescale-body-medium">记录乐子 Xe 腐竹的英雄事迹，全都是乐子。用 Markdown 持续记录。</p>
+          <md-text-button href="/xe">去乐子</md-text-button>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- 关于 -->
-  <section class="ws-section" id="about">
-    <div class="ws-container">
-      <h2 class="sec-title">关于</h2>
-      <p class="sec-sub">Tiny ideas, Big winds. —— 龙卷风工作室。</p>
+  <section class="m3-section" id="about">
+    <div class="m3-container">
+      <div class="m3-section-head">
+        <h2 class="m3-section-title md-typescale-headline-medium">关于</h2>
+        <p class="m3-section-sub md-typescale-body-medium">Tiny ideas, Big winds. —— 龙卷风工作室。</p>
+      </div>
 
-      <div class="about-grid">
+      <div class="m3-about-grid">
         <div>
-          <div class="about-logo">
-            <img src="/assets/icon.png" alt="WindyStudio Logo" width="54" height="54" />
+          <div class="m3-about-logo">
+            <img src="/assets/icon.png" alt="WindyStudio Logo" width="56" height="56" />
             <div>
               <h3>WindyStudio · 龙卷风工作室</h3>
               <p>创始人 Xiaofei (@Windy-Xiaofei)</p>
             </div>
           </div>
-          <p class="text-dim">
+          <p class="m3-about-text md-typescale-body-medium">
             原 windyblog 与 Xe-hero-exploits 的内容已整合于此。网站用
             <b class="mono">Astro</b> 构建，文章用 <b class="mono">Markdown</b>
             编写，纯静态部署在 Cloudflare Pages 上。
           </p>
-          <div class="mt-3">
-            <a class="ws-cta ghost" href="https://github.com/Windy-Studio-Dev" target="_blank" rel="noopener noreferrer">
-              <Github size={16} />
-              GitHub 组织
-            </a>
+          <div class="m3-about-actions">
+            <md-outlined-button href="https://github.com/Windy-Studio-Dev" target="_blank">GitHub 组织</md-outlined-button>
           </div>
         </div>
 
-        <ul class="ws-timeline">
+        <ul class="m3-timeline">
           {timeline.map((t) => (
             <li>
               <div class="date">{t.date}</div>
