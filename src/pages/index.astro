@@ -12,6 +12,26 @@ const xePosts = (await getCollection("xe")).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
 );
 
+// 首页「最新文章」：博客 + Xe笑传合并按日期排序
+const latestPosts = [
+  ...blogPosts.map((p) => ({
+    title: p.data.title,
+    date: p.data.date,
+    description: p.data.description,
+    tags: p.data.tags ?? [],
+    url: `/blog/${p.id.replace(/\.(md|mdx)$/, "")}/`,
+  })),
+  ...xePosts.map((p) => ({
+    title: p.data.title,
+    date: p.data.date,
+    description: p.data.description,
+    tags: p.data.tags ?? [],
+    url: `/xe/${p.id.replace(/\.(md|mdx)$/, "")}/`,
+  })),
+]
+  .sort((a, b) => b.date.valueOf() - a.date.valueOf())
+  .slice(0, 4);
+
 // 语言配色兜底
 const langColor = (l: string) => langColors[l] ?? "#8b949e";
 
@@ -43,6 +63,11 @@ const projectIcons: Record<string, any> = {
           WindyStudio（龙卷风工作室）—— 一个开源安卓生态、游戏模组与整活归档的小工作室。
           用开源图标、脚手架和 Markdown，把有趣的小想法吹成大风。
         </p>
+        <div class="m3-stats">
+          <span class="m3-stat"><span class="m3-stat-num">{projects.length}</span><span class="m3-stat-label">个项目</span></span>
+          <span class="m3-stat"><span class="m3-stat-num">{blogPosts.length}</span><span class="m3-stat-label">篇博客</span></span>
+          <span class="m3-stat"><span class="m3-stat-num">{xePosts.length}</span><span class="m3-stat-label">篇 Xe笑传</span></span>
+        </div>
         <div class="m3-hero-actions">
           <md-filled-button href="#projects">看项目</md-filled-button>
           <md-outlined-button href="/blog">博客</md-outlined-button>
@@ -57,7 +82,7 @@ const projectIcons: Record<string, any> = {
   <section class="m3-section" id="projects">
     <div class="m3-container">
       <div class="m3-section-head">
-        <h2 class="m3-section-title md-typescale-headline-medium">项目</h2>
+        <h2 class="m3-section-title md-typescale-headline-medium">项目 <span class="m3-count">{projects.length}</span></h2>
         <p class="m3-section-sub md-typescale-body-medium">GitHub 上的开源与整活仓库。</p>
       </div>
 
@@ -108,7 +133,7 @@ const projectIcons: Record<string, any> = {
       </div>
 
       <div class="m3-feature-grid">
-        <article class="m3-feature">
+        <article class="m3-feature m3-feature--primary">
           <span class="m3-feature-icon">
             <BookOpen size={22} />
           </span>
@@ -117,7 +142,7 @@ const projectIcons: Record<string, any> = {
           <md-text-button href="/blog">去看看</md-text-button>
         </article>
 
-        <article class="m3-feature">
+        <article class="m3-feature m3-feature--tertiary">
           <span class="m3-feature-icon">
             <Laugh size={22} />
           </span>
@@ -129,8 +154,35 @@ const projectIcons: Record<string, any> = {
     </div>
   </section>
 
+  <!-- 最新文章 -->
+  <section class="m3-section" id="latest">
+    <div class="m3-container">
+      <div class="m3-section-head">
+        <h2 class="m3-section-title md-typescale-headline-medium">最新文章 <span class="m3-count">{latestPosts.length}</span></h2>
+        <p class="m3-section-sub md-typescale-body-medium">来自 WindyBlog 与 Xe笑传的最近更新。</p>
+      </div>
+
+      <div class="m3-post-list">
+        {
+          latestPosts.map((p) => (
+            <a class="m3-post-row" href={p.url}>
+              <div>
+                <div class="m3-post-title">{p.title}</div>
+                <time>{p.date.toISOString().slice(0, 10)}</time>
+                {p.description && <p class="m3-post-desc">{p.description}</p>}
+                <div class="m3-post-tags">
+                  {p.tags.map((tag: string) => <span class="m3-chip">{tag}</span>)}
+                </div>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
   <!-- 关于 -->
-  <section class="m3-section" id="about">
+  <section class="m3-section m3-section--tint" id="about">
     <div class="m3-container">
       <div class="m3-section-head">
         <h2 class="m3-section-title md-typescale-headline-medium">关于</h2>
