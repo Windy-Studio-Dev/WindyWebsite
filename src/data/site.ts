@@ -38,8 +38,9 @@ export const projects: Project[] = [
     stars: 0,
     topics: ["tts", "gpt-sovits", "rvc", "speech-synthesis", "python"],
     homepage: "https://github.com/Windy-Studio-Dev/xiaofei-tts",
-    updated: "2026-12-11",
+    updated: "2026-12-25",
     icon: "audio-lines",
+    logo: "/images/projects/xiaofei-tts.png",
   },
   {
     name: "WindyDroid",
