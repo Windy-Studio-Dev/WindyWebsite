@@ -79,6 +79,7 @@ export const projects: Project[] = [
     homepage: "https://github.com/Windy-Studio-Dev/GIONEE-GN3002-Mainline",
     updated: "2026-11-14",
     icon: "cpu",
+    logo: "/images/projects/gionee-gn3002.png",
   },
   {
     name: "readboy-g35s-lk2nd",
@@ -91,6 +92,7 @@ export const projects: Project[] = [
     homepage: "https://github.com/Windy-Studio-Dev/readboy-g35s-lk2nd",
     updated: "2026-11-14",
     icon: "settings",
+    logo: "/images/projects/readboy-g35s.png",
   },
   {
     name: "ShittimCraft",
@@ -103,6 +105,7 @@ export const projects: Project[] = [
     homepage: "https://github.com/Windy-Studio-Dev/ShittimCraft",
     updated: "2026-11-09",
     icon: "gamepad-2",
+    logo: "/images/projects/shittimcraft.png",
   },
 ];
 
