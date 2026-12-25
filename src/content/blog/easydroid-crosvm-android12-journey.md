@@ -1,7 +1,7 @@
 ---
 title: "Android 12 on crosvm：从 no suitable EGLConfig 到真实画面的完整手记"
 date: 2026-12-25
-description: "把 12 月的三篇调试记录合并重写：QEMU→crosvm、goldfish pipe、EGL、HWC2、VSYNC、内核 panic、自编 gfxstream、被静默吃掉的 GL 命令、72 小时黑屏、18 小时调通窗口，以及截至 12 月 25 日仍然没解决的 RenderThread 崩溃。"
+description: "把 12 月的三篇调试记录合并重写：QEMU→crosvm→Cuttlefish、goldfish pipe、EGL、HWC2、VSYNC、内核 panic、自编 gfxstream、被静默吃掉的 GL 命令、72 小时黑屏、18 小时调通窗口，以及截至 12 月 25 日仍然没解决的 RenderThread 崩溃。"
 tags: ["Android", "crosvm", "AOSP", "gfxstream", "ANGLE", "图形", "调试"]
 category: blog
 ---
@@ -11,6 +11,10 @@ category: blog
 > 目标：在 **Windows + WHPX** 上用 **crosvm** 启动 Android 12（x86_64），GPU 走 **gfxstream**，窗口里显示真实画面。
 >
 > 这是一份排障流水账，不是教程。每一段结论都来自真实日志和可复现的改动；没做成的部分，也照实写。
+
+## 前史：QEMU → crosvm → Cuttlefish
+
+说起来，这个项目原本是想用 QEMU 的。但 QEMU 实在过于远古，不适合我们想做的事，于是转到了 crosvm；后来又切到 Cuttlefish 的路线。为了把这条路走通，苦战了好久——下面就是这场苦战的现场记录。
 
 ## 一、起点：为什么不用 QEMU
 
@@ -669,4 +673,5 @@ VK_ICD_FILENAMES / VK_DRIVER_FILES = nv-vk64.json
 *EasyDroid 是宿主侧（Windows 桌面模拟器），WindyDroid 是系统侧（AOSP 设备树与镜像）。两者通过 GitHub Releases 交换镜像。*
 
 *本文合并自 2026 年 12 月的三篇调试记录；原文归档在 `Archive/easydroid-crosvm-series/`。*
+
 
