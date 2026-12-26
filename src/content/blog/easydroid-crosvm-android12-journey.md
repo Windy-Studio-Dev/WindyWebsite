@@ -1,7 +1,7 @@
 ---
 title: "Android 12 on crosvm：从 no suitable EGLConfig 到真实画面的完整手记"
 date: 2026-12-25
-description: "把 12 月的三篇调试记录合并重写：QEMU→crosvm→Cuttlefish、goldfish pipe、EGL、HWC2、VSYNC、内核 panic、自编 gfxstream、被静默吃掉的 GL 命令、72 小时黑屏、18 小时调通窗口，以及截至 12 月 25 日仍然没解决的 RenderThread 崩溃。"
+description: "把 12 月的三篇调试记录合并重写：QEMU→crosvm→Cuttlefish、goldfish pipe、EGL、HWC2、VSYNC、内核 panic、自编 gfxstream、被静默吃掉的 GL 命令、72 小时黑屏、18 小时调通窗口；并续记到 12 月 27 日——卡顿、声音、存储自动扩容、adb 输入、独立模拟器窗口与安装器设计，以及仍未解决的崩溃。"
 tags: ["Android", "crosvm", "AOSP", "gfxstream", "ANGLE", "图形", "调试"]
 category: blog
 ---
@@ -675,3 +675,102 @@ VK_ICD_FILENAMES / VK_DRIVER_FILES = nv-vk64.json
 *本文合并自 2026 年 12 月的三篇调试记录；原文归档在 `Archive/easydroid-crosvm-series/`。*
 
 
+
+## 十四、两天之后：截至 2026-12-27 的现状
+
+12 月 25 日这篇结尾的「下一步」里，最重的是 guest `RenderThread` 的 SEGV 和 D3D11 的 post wedge。
+12 月 26 日白天把这两个案子结了——glyph atlas 的越界读、以及 AOSP 12 r34 缺的 12L 补丁
+（SystemUI 的 `AssistManager`），记在[《「什么都没改，怎么又崩了？」》](/blog/easydroid-backend-stabilization-2026-12-26/)里。
+这一节只记 12 月 26 日晚上到 27 日凌晨的变化：桌面能看见了，接下来轮到**卡顿、声音、存储、键位、窗口**。
+
+### 14.1 卡顿：三个噪声源，一个真凶
+
+`top` 里 400% CPU 有 200% 是 idle，系统却卡得没法用。查下来是三个叠加的噪声：
+
+- **rild 死循环**：cuttlefish 的 `libgoldfish-rild` 在没有 qemu modem 端口时 `mainLoop` 空转、不停 `RLOGD`，长期占掉一个大核；
+- **KFENCE 的 preemptible BUG 栈**在串口上一遍遍刷；
+- hwcomposer 每帧 12 条 `EASYDROID` ALOGW，加 `androidboot.logcat=*:i` 全走串口。
+
+在 boot 脚本里 `ctl.stop vendor.ril-daemon`（没有 modem 的 crosvm 里 rild 本来也无事可做），
+启动参数加 `kfence.sample_interval=0`，hwcomposer 那些日志降为 `ALOGV`。结果：
+**4 核里 388–389% idle、0% sys、0% iow，logd 从 top 里消失**。
+
+### 14.2 声音：从没有驱动，到能出声
+
+5.10 的 crosvm 内核源码里没有 virtio-snd。本轮把 `CONFIG_SND_VIRTIO` 编进 `kernel-ranchu`，
+vendor 里补上 Audio HAL（448 帧）。媒体流能出声了；48 kHz 策略下 `Sample rate 48000 Hz,
+HAL frame count 480`。
+
+但**延迟还是大**：旧 HAL 下 AudioFlinger 的 track 报 `Latency 494ms`，AudioTrack buffer
+`FrmCnt=22448 = 23×976`（→ afLatency ≈ 509 ms）来源还没查清。crosvm 的 win_audio 这一轮
+把中间重采样缓冲的 `PERIOD_COUNT` 从 4 降到 2 做试验，44.1k 与 48k 两版轮流试。
+结论只有一句：能出声，但离「不难受」还差得远。
+
+### 14.3 存储与内存：能调，也能自动扩
+
+- crosvm 内存 1024–16384 MiB 可调（默认 4096，上限取物理内存的 75%），设置里是一个 stepper + 预设；
+- userdata 默认 **6 GiB**。设置里把 `storage.userDataMb` 调大后，**下次启动前**自动
+  `e2fsck -f -y` + `resize2fs` 原地扩容，**数据保留**（静默用 WSL 的 e2fsprogs 1.47.2 兜底，
+  失败回滚；只增不减）。存储设置页会直接写：「当前 8 GB → 下次启动自动扩容到 16 GB」——
+  以前那句「改大小要重建数据分区」的文案删掉了。
+
+### 14.4 输入：console pipe 不工作，换回 adb
+
+26 日晚上曾把 crosvm 的按键注入改成写 guest 的 console named pipe
+（`--serial type=namedpipe,…,console`）。实测**不生效**——往管道里写
+`input keyevent KEYCODE_APP_SWITCH`，焦点纹丝不动。现在 crosvm 的输入走 adb：
+`adb connect 127.0.0.1:<adbPort>`，然后 `adb shell input keyevent / tap / swipe`；
+开机轮询里每 0.8 s 连一次，连上后每 10 s 续一次。
+
+另一个坑更早理清楚：旧 config 的 `default` 方案是 **0 个绑定**，所以按 Esc 当然没反应。
+现在默认方案自带 **Esc→返回、F1→主页、F2→最近任务**（加载旧配置时自动补），
+模拟器窗口工具条上还加了 **返回 / 主页 / 多任务** 三个按钮，不必再怕「一进去就出不来」。
+设置里也补回了 ADB 调试（开关 + 端口）。
+
+### 14.5 窗口与前端：Material 3 重写、独立模拟器窗口、开机进度条
+
+界面按 Material 3 重做（windybbs 的色板、Roboto Variable、64px top app bar、站点同款卡片与 chip）；
+删掉两个示例插件，删掉 Fluent 风格切换（只留 Material）。还修了一个「设置点了没反应」的 bug：
+`savePrefs` 只写 localStorage，内存里的 `prefs` 还是旧值，重绘后选中态就被改了回来。
+
+窗口这边，给模拟器单独开了一个 Tauri 窗口（`emulator.html`）：里面有工具条和开机进度条
+（读 guest boot 脚本的里程碑：`adbprop` → `hidden_api_policy` → `launcher drawn` → `focus` → `dnsok`），
+开机完成才显示画面。踩到的坑是：crosvm 的可见窗口属于它的 **GPU 子进程**，不是主进程
+——之前拿主进程 pid 去 `EnumWindows` 筛 `CROSVM_*`，永远匹配不到，所以 crosvm 窗口一直是独立
+顶层窗口，Tauri 这边只剩空气。现在不再按 pid 筛，并 `SetWindowPos(HWND_TOP)` 把子窗口提到
+WebView 之上。这部分刚提交，还没在真机上复核。
+
+### 14.6 安装器：设计定了，还没写
+
+安装器自带 crosvm 运行时（34 MB：`crosvm.exe` + `gfxstream_backend.dll` + `libslirp-0.dll` +
+`r8Brain.dll` + debug CRT + `angle27045_vk`），装到 `$INSTDIR\crosvm\`。AOSP 的 8.17 GB 镜像
+不随包：安装器从 **windyaosp** 读 `manifest.json`（每个文件的 size + sha256），缺什么下什么，
+续传 / 重试 / SHA-256，最后写 `installed.json`。已有文件不重下，`userdata.img` 存在就不覆盖
+（保用户数据）；磁盘不足、缺文件、被截短都能提前查出来。设计在
+`docs/installer-design-20261227.md`，资源映射也提交了；下载器和 NSIS 钩子等镜像上传。
+
+### 14.7 还没解决的
+
+- **Cromite 会把 crosvm 打崩**：打开操作几下后，事件日志里 `crosvm.exe` 在 `ucrtbase.dll`
+  以 `0xC0000409` 退出，stderr 最后一行是 `Encountered device lost`（`vk_decoder_global_state`）。
+- **割绳子（Cut the Rope）** 安装后白屏、进不去。
+- **竖屏不跟随**：应用请求竖屏时模拟器窗口不转。
+- 声音延迟（14.2）。
+- 设置页的 Material 3 重做仍然欠着；安装器下载器还没写。
+
+### 14.8 截至 2026-12-27 的现状表
+
+| 项 | 状态 |
+| --- | --- |
+| crosvm → AOSP 12 桌面 | ✅ |
+| 窗口里显示真实画面 | ✅（blit 呈现路径） |
+| 内嵌进 Tauri 的模拟器窗口 | ⚠️ 修复已提交、待真机复核 |
+| 开机进度条（boot 脚本里程碑） | ⚠️ 同上 |
+| 键位映射 / 默认返回键 | ✅ adb 注入 + Esc/F1/F2 默认 + 窗口按钮（待复核） |
+| 声音（媒体） | ✅ 出声；延迟 ⚠️ |
+| 内存 1–16 GiB 可调、userdata 6 GiB 自动扩容 | ✅ |
+| 卡顿 | ✅ rild 停 + KFENCE 关 + hwcomposer 降噪后 389% idle |
+| 稳定性 | ⚠️ Cromite 会打崩 crosvm（0xC0000409）；割绳子白屏 |
+| 竖屏跟随 | ❌ |
+| 安装器 | 📐 设计完，未实现 |
+| 设置页 Material 3 重做 | ❌ 欠着 |
