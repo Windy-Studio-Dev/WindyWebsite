@@ -120,3 +120,15 @@ Caused by:
 ---
 
 *EasyDroid 是宿主侧（Windows 桌面模拟器），WindyDroid 是系统侧（AOSP 设备树与镜像）。本文只写当天证据支持的部分；仍在验证的均已标注。*
+
+---
+
+## 14:10 更新：崩溃根因是 gfxstream 的 host GL 并发，不是 F1
+
+下午把那次 `0xC0000374` 的 minidump 符号化之后，结论改了：crosvm 的 Main 进程是原生堆损坏崩溃，崩溃线程是 gfxstream 的 RenderThread，栈在 `releaseGlContext → eglMakeCurrent(NULL) → flush() → ANGLE`；之前几份 dump 分别落在 `glBlitFramebuffer` 之后、`TransferRead → glReadPixels`（**没有持有** `hostGlCommandMutex`）等不同位置。F1 的两条 `Unhandled scancode` 只是另一个线程在崩溃之后打的，和崩溃无关。
+
+给 `virtio_gpu_frontend.cpp` 的 `transferReadIov` / `transferWriteIov` 入口加上 `hostGlCommandMutex`（递归锁，11 行），增量编译 49 秒出新 `gfxstream_backend.dll`（sha256 `AF326910…`）。之后 `easydroid-smoke --timeout 420 --soak 60` **18/18 PASS**（含 settings_roundtrip、home_key、soak_alive）；带 `gsz1_913230.apk` 的那轮 18/21，crosvm 与 soak 全活，3 个 FAIL 是 guest 侧的 Lawnchair `Application Error` 弹窗——不是 host 崩。基线崩率约 6/21，两轮干净只能算中等偏强信号，不是统计证明。
+
+同一时段还做了：模拟器窗口重做成 MuMu 风格深色顶栏，按键映射和启动日志都收进模拟器窗口内（不再弹独立小窗）；「弹出到桌面」改成 `SetParent(NULL)` + 恢复 `WS_CAPTION` + `SWP_FRAMECHANGED`（真机 EnumWindows 验证 `parent=0`、`style=0x96CF0000`）；分辨率设置加了 1366×768 / 1440×900 / 2560×1440 三个预设和 320–3840 × 320–2160 的自定义宽高；`EasyDroid_0.2.0-alpha_x64-setup.exe`（321 MiB）已打包。
+
+仍然没解决的：**多任务按钮**（`KEYCODE_APP_SWITCH` 之后屏幕还是设置页，recents 属于 QuickStep，被 Lawnchair 的 API 32 不兼容拖死）；**Lawnchair 独立版本**没有做；**ARM 应用**依旧崩在 houdini（`0x1901d1`），**x86_32** 仍缺 32 位 ABI；**蔚蓝档案**在稳定性修复后没来得及重跑；MuMu 那种画布拖点按的键位编辑器只做到一半、编译不过被回退，现在是列表式编辑器。
