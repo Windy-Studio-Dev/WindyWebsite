@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { Bot, Smartphone, Flame, Cpu, Settings, Gamepad2, AudioLines, Box, BookOpen, Laugh, Star, Github, Wind, Rocket } from "lucide-astro";
+import { Bot, Smartphone, Flame, Cpu, Settings, Gamepad2, Box, BookOpen, Laugh, Star, Github, Wind, Rocket } from "lucide-astro";
 import { projects, langColors, timeline } from "../data/site";
 import { getCollection } from "astro:content";
 
@@ -43,7 +43,6 @@ const projectIcons: Record<string, any> = {
   cpu: Cpu,
   settings: Settings,
   "gamepad-2": Gamepad2,
-  "audio-lines": AudioLines,
 };
 
 // 时间线图标映射
@@ -124,7 +123,7 @@ const timelineIcons: Record<string, any> = {
               <div class="m3-chips">
                 <span class="m3-chip m3-chip--lang"><span class="m3-chip-dot" style={`background:${langColor(p.lang)}`}></span>{p.lang}</span>
                 <span class="m3-chip">{p.license}</span>
-                {p.topics.slice(0, 3).map((t) => <span class="m3-chip">{t}</span>)}
+                {p.topics.slice(0, 3).map((t) => <span class="m3-chip m3-chip--topic">{t}</span>)}
               </div>
               <div class="m3-card-foot">
                 <Github size={14} />

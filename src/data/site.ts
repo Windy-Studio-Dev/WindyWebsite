@@ -30,19 +30,6 @@ export const projects: Project[] = [
     logo: "/images/projects/easydroid.png",
   },
   {
-    name: "xiaofei-tts",
-    full: "WindyStudio/xiaofei-tts",
-    desc: "用 GPT-SoVITS + RVC 训练中英混杂音色与变声器（Girl / Boy 双音色），Mac 训练、Windows 推理。",
-    lang: "Python",
-    license: "MIT / CC BY-NC 4.0",
-    stars: 0,
-    topics: ["tts", "gpt-sovits", "rvc", "speech-synthesis", "python"],
-    homepage: "https://github.com/Windy-Studio-Dev/xiaofei-tts",
-    updated: "2026-12-25",
-    icon: "audio-lines",
-    logo: "/images/projects/xiaofei-tts.png",
-  },
-  {
     name: "WindyDroid",
     full: "WindyStudio/WindyDroid",
     desc: "An experimental AOSP-based Android OS project for EasyDroid, with real-device support planned. 实验性 AOSP 安卓系统项目。",
@@ -107,6 +94,19 @@ export const projects: Project[] = [
     icon: "gamepad-2",
     logo: "/images/projects/shittimcraft.png",
   },
+  {
+    name: "Dopllon",
+    full: "WindyStudio/Dopllon",
+    desc: "开源跨平台游戏启动器 —— 用 Flutter（Material 3）+ C++20 构建，聚焦 Minecraft: Java Edition。",
+    lang: "Dart",
+    license: "LGPL-3.0",
+    stars: 0,
+    topics: ["minecraft", "game-launcher", "flutter", "dart"],
+    homepage: "https://github.com/Windy-Studio-Dev/Dopllon",
+    updated: "2026-12-31",
+    icon: "box",
+    logo: "/images/projects/dopllon.png",
+  },
 ];
 
 // GitHub 语言配色
@@ -117,6 +117,7 @@ export const langColors: Record<string, string> = {
   Shell: "#89e051",
   Python: "#3572A5",
   "C#": "#178600",
+  Dart: "#00B4AB",
   JavaScript: "#f1e05a",
   TypeScript: "#3178c6",
   HTML: "#e34c26",
@@ -133,7 +134,7 @@ export const timeline = [
   { date: "2026-11", title: "GIONEE-Phoenix 计划", desc: "让金立 MT6735 老机器运行 LineageOS，凤凰涅槃。", icon: "flame" },
   { date: "2026-11", title: "EasyDroid 开源安卓模拟器", desc: "基于 crosvm / WHPX 的 Windows Android 模拟器。", icon: "bot" },
   { date: "2026-12", title: "Windy-Studio-Dev 组织正式成立", desc: "工作室的 GitHub 组织正式建立，项目统一托管。", icon: "github" },
-  { date: "2026-12", title: "WindyDroid 与 xiaofei-tts", desc: "实验性 AOSP 系统与自己的 TTS 音色模型上线。", icon: "smartphone" },
+  { date: "2026-12", title: "WindyDroid 实验性 AOSP 系统上线", desc: "为 EasyDroid 打造的实验性 AOSP 定制 Android 系统。", icon: "smartphone" },
   { date: "2026-12", title: "官网重构 · Material Design 3", desc: "用 Astro + Markdown 重做官网，接入 Material 3 设计系统。", icon: "rocket" },
   { date: "2026-12", title: "Dopllon 开源游戏启动器", desc: "新的开源游戏启动器项目开始开发（Dart / LGPL-3.0）。", icon: "box" },
 ];

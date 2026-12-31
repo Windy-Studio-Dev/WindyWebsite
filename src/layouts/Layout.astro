@@ -1,7 +1,7 @@
 ---
 // 这是 Astro 布局，为页面提供统一 header / footer / 主题切换
 // 设计系统：Material Design 3 —— @material/web 官方组件 + M3 tokens
-import { Moon, Sun, Github } from "lucide-astro";
+import { Moon, Sun, Github, LayoutGrid, BookOpen, Laugh, Info } from "lucide-astro";
 import "@fontsource-variable/roboto";
 import "@material/web/typography/md-typescale-styles.css";
 import "../styles/global.css";
@@ -86,6 +86,25 @@ const pageDesc =
       </div>
     </footer>
 
+    <nav class="m3-bottom-nav" aria-label="移动端导航">
+      <a href="/#projects">
+        <span class="m3-bottom-nav-icon"><LayoutGrid size={22} /></span>
+        <span>项目</span>
+      </a>
+      <a href="/blog">
+        <span class="m3-bottom-nav-icon"><BookOpen size={22} /></span>
+        <span>博客</span>
+      </a>
+      <a href="/xe">
+        <span class="m3-bottom-nav-icon"><Laugh size={22} /></span>
+        <span>Xe笑传</span>
+      </a>
+      <a href="/#about">
+        <span class="m3-bottom-nav-icon"><Info size={22} /></span>
+        <span>关于</span>
+      </a>
+    </nav>
+
     <script>
       // Material Design 3 官方 Web Components
       import "@material/web/button/filled-button.js";
@@ -106,6 +125,18 @@ const pageDesc =
       // 年份
       var y = document.getElementById("year");
       if (y) y.textContent = new Date().getFullYear();
+
+      // 移动端底部导航：当前栏目高亮
+      var path = location.pathname;
+      document.querySelectorAll(".m3-bottom-nav a").forEach(function (a) {
+        var href = a.getAttribute("href") || "";
+        var isActive = href === "/#projects"
+          ? path === "/"
+          : href === "/#about"
+            ? false
+            : path === href || path.indexOf(href + "/") === 0;
+        if (isActive) a.setAttribute("aria-current", "page");
+      });
     </script>
   </body>
 </html>
