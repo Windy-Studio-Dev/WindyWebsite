@@ -124,11 +124,16 @@ export const langColors: Record<string, string> = {
   Markdown: "#083fa1",
 };
 
-// 时间线（关于页）
+// 时间线（关于页）—— 日期依据 GitHub 仓库 / 组织的实际创建时间
 export const timeline = [
-  { date: "2025-07", title: "WindyStudio（龙卷风工作室）成立", desc: "Tiny ideas, Big winds. —— 一个小而有趣的开源整活工作室。" },
-  { date: "2025-08", title: "WindyBlog 上线", desc: "记录服务器信息与日常，小站从 dpdns 域名起步。" },
-  { date: "2025-08", title: "Xe笑传之澄迟办 开坑", desc: "记录乐子 Xe 腐竹的英雄事迹，全部都非常乐子。" },
-  { date: "2025-11", title: "GIONEE Phoenix 计划", desc: "让金立 MT6735 老机器运行 LineageOS，凤凰涅槃。" },
-  { date: "2026-12", title: "今天", desc: "官网重构，基于 Astro + Markdown，继续整活。" },
+  { date: "2023", title: "龙卷风工作室 · 雏形", desc: "工作室其实 2023 年就已经存在，只是当时还没有正式成立。", icon: "wind" },
+  { date: "2025-08", title: "Xe笑传之澄迟办 开坑", desc: "记录乐子 Xe 腐竹的英雄事迹，全部都非常乐子。", icon: "laugh" },
+  { date: "2025-08", title: "WindyBlog 上线", desc: "记录日常与折腾笔记，小站从 dpdns 域名起步。", icon: "book-open" },
+  { date: "2026-11", title: "ShittimCraft 开坑", desc: "Minecraft 搬进蔚蓝档案：BepInEx / IL2CPP 客户端模组。", icon: "gamepad-2" },
+  { date: "2026-11", title: "GIONEE-Phoenix 计划", desc: "让金立 MT6735 老机器运行 LineageOS，凤凰涅槃。", icon: "flame" },
+  { date: "2026-11", title: "EasyDroid 开源安卓模拟器", desc: "基于 crosvm / WHPX 的 Windows Android 模拟器。", icon: "bot" },
+  { date: "2026-12", title: "Windy-Studio-Dev 组织正式成立", desc: "工作室的 GitHub 组织正式建立，项目统一托管。", icon: "github" },
+  { date: "2026-12", title: "WindyDroid 与 xiaofei-tts", desc: "实验性 AOSP 系统与自己的 TTS 音色模型上线。", icon: "smartphone" },
+  { date: "2026-12", title: "官网重构 · Material Design 3", desc: "用 Astro + Markdown 重做官网，接入 Material 3 设计系统。", icon: "rocket" },
+  { date: "2026-12", title: "Dopllon 开源游戏启动器", desc: "新的开源游戏启动器项目开始开发（Dart / LGPL-3.0）。", icon: "box" },
 ];

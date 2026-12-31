@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { Bot, Smartphone, Flame, Cpu, Settings, Gamepad2, AudioLines, Box, BookOpen, Laugh, Star, Github, Wind } from "lucide-astro";
+import { Bot, Smartphone, Flame, Cpu, Settings, Gamepad2, AudioLines, Box, BookOpen, Laugh, Star, Github, Wind, Rocket } from "lucide-astro";
 import { projects, langColors, timeline } from "../data/site";
 import { getCollection } from "astro:content";
 
@@ -44,6 +44,20 @@ const projectIcons: Record<string, any> = {
   settings: Settings,
   "gamepad-2": Gamepad2,
   "audio-lines": AudioLines,
+};
+
+// 时间线图标映射
+const timelineIcons: Record<string, any> = {
+  wind: Wind,
+  laugh: Laugh,
+  "book-open": BookOpen,
+  "gamepad-2": Gamepad2,
+  flame: Flame,
+  bot: Bot,
+  github: Github,
+  smartphone: Smartphone,
+  rocket: Rocket,
+  box: Box,
 };
 ---
 
@@ -209,13 +223,19 @@ const projectIcons: Record<string, any> = {
         </div>
 
         <ul class="m3-timeline">
-          {timeline.map((t) => (
-            <li>
-              <div class="date">{t.date}</div>
-              <h4>{t.title}</h4>
-              <p>{t.desc}</p>
-            </li>
-          ))}
+          {timeline.map((t) => {
+            const TIcon = timelineIcons[t.icon] ?? Wind;
+            return (
+              <li>
+                <span class="m3-timeline-dot"><TIcon size={18} /></span>
+                <div class="m3-timeline-card">
+                  <span class="m3-timeline-date">{t.date}</span>
+                  <h4>{t.title}</h4>
+                  <p>{t.desc}</p>
+                </div>
+              </li>
+            );
+          })}
         </ul>
       </div>
     </div>
